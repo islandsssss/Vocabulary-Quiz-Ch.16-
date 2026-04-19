@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Minna no Nihongo Lesson 16 ✨ Vocabulary Quiz (Emoji Guide)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f0e1;  /* beige tone */
+            font-family: 'Segoe UI', 'Noto Sans JP', 'Hiragino Kaku Gothic Pro', 'Meiryo', sans-serif;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* quiz card */
+        .quiz-container {
+            max-width: 750px;
+            width: 100%;
+            background: #fffef5;
+            border-radius: 48px;
+            box-shadow: 0 20px 35px rgba(120, 80, 45, 0.12);
+            border: 1px solid #eadbbe;
+            overflow: hidden;
+            transition: 0.2s;
+        }
+
+        /* header */
+        .quiz-header {
+            background: #f5ebd6;
+            padding: 1.2rem 1.8rem;
+            text-align: center;
+            border-bottom: 2px solid #e2cfaa;
+        }
+        .quiz-header h1 {
+            font-size: 1.8rem;
+            color: #7a562e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .sub-header {
+            font-size: 0.95rem;
+            color: #b4833b;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* stats bar */
+        .stats-bar {
+            background: #efe2cf;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            color: #5c3f1f;
+            border-bottom: 1px solid #e1cfaa;
+            font-size: 1rem;
+        }
+
+        /* main quiz area */
+        .quiz-main {
+            padding: 1.8rem 1.8rem 2rem 1.8rem;
+        }
+
+        /* timer */
+        .timer-area {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .timer-circle {
+            background: #f7efdf;
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: monospace;
+            color: #bc6f2c;
+            border: 2px solid #e9d2ac;
+        }
+        .timer-note {
+            font-size: 0.75rem;
+            color: #b2793a;
+            margin-top: 6px;
+        }
+
+        /* illustration area (copyright-free emoji + English hint) */
+        .illustration-area {
+            background: #fcf5ea;
+            border-radius: 48px;
+            padding: 28px 15px;
+            text-align: center;
+            margin-bottom: 28px;
+            border: 2px dashed #e5cf9e;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+        .main-emoji {
+            font-size: 5rem;
+            background: #fff5e8;
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 100px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+        }
+        .img-description {
+            font-size: 0.9rem;
+            color: #aa814b;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        /* question text */
+        .question-text {
+            font-size: 1.35rem;
+            background: #faf0e2;
+            padding: 12px 18px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 24px;
+            font-weight: 500;
+            color: #6b4a26;
+        }
+
+        /* option buttons */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 20px 0 18px;
+        }
+        .opt-button {
+            background: #fef7ec;
+            border: 2px solid #ebd6b0;
+            border-radius: 60px;
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: 0.1s;
+            color: #3f2d17;
+        }
+        .opt-button:hover:not(:disabled) {
+            background: #f2e5cf;
+            border-color: #cfb27c;
+            transform: scale(0.99);
+        }
+        .opt-letter {
+            background: #dac69e;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            color: #4f3519;
+        }
+        .opt-word {
+            flex: 1;
+        }
+        .disabled-opt {
+            cursor: default;
+            opacity: 0.75;
+        }
+
+        /* feedback */
+        .feedback {
+            background: #efe0c9;
+            border-radius: 36px;
+            padding: 12px 18px;
+            margin: 12px 0 10px;
+            text-align: center;
+            font-size: 1rem;
+            color: #624a28;
+        }
+
+        .next-button {
+            background: #cbae7a;
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 14px;
+            border-radius: 60px;
+            width: 100%;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .next-button:hover {
+            background: #b5925a;
+        }
+
+        /* result screen */
+        .result-screen {
+            padding: 1.8rem;
+            text-align: center;
+        }
+        .big-score {
+            font-size: 3rem;
+            font-weight: 800;
+            background: #efe1cc;
+            display: inline-block;
+            padding: 8px 36px;
+            border-radius: 90px;
+            margin: 20px 0;
+        }
+        .mistake-box {
+            background: #fef5e8;
+            border-radius: 32px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+        .mistake-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #e7d5b5;
+            font-size: 0.95rem;
+        }
+        .restart-quiz {
+            background: #b48b48;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            background: #f5edd9;
+            padding: 14px;
+            color: #b2966c;
+        }
+        button {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+<div id="quizApp" class="quiz-container">
+    <!-- header -->
+    <div class="quiz-header">
+        <h1>📖 Lesson 16 Vocabulary Quiz 🎴<span style="font-size:1.3rem;">Emoji + English Hints</span></h1>
+        <div class="sub-header">🇯🇵 Look at the emoji & description → Choose the correct Japanese word! (5 sec limit)</div>
+    </div>
+
+    <!-- quiz in progress -->
+    <template v-if="!quizFinished">
+        <div class="stats-bar">
+            <span>🎯 Correct: {{ score }} / 25</span>
+            <span>❓ Question: {{ currentIdx+1 }} / 25</span>
+            <span>⭐ Pass mark: 20 points</span>
+        </div>
+        <div class="quiz-main">
+            <div class="timer-area">
+                <div class="timer-circle">⏱️ {{ timer }} sec</div>
+                <div class="timer-note">💡 Time's up = automatic wrong answer</div>
+            </div>
+
+            <!-- illustration area (copyright-free emoji + English description) -->
+            <div class="illustration-area">
+                <div class="main-emoji">{{ currentIllustration.emoji }}</div>
+                <div class="img-description">{{ currentIllustration.hint }}</div>
+            </div>
+
+            <div class="question-text">
+                📝 Which Japanese word matches this picture? <span style="font-size:0.85rem;">(choose the correct one)</span>
+            </div>
+
+            <div class="options-list">
+                <div v-for="(opt, idx) in currentOptions" :key="idx"
+                     class="opt-button"
+                     :class="{'disabled-opt': answered}"
+                     @click="!answered && selectAnswer(opt)">
+                    <span class="opt-letter">{{ String.fromCharCode(65+idx) }}</span>
+                    <span class="opt-word">{{ opt }}</span>
+                </div>
+            </div>
+
+            <div v-if="feedbackMsg" class="feedback">
+                {{ feedbackMsg }}
+            </div>
+
+            <button class="next-button" @click="nextQuestion" v-if="answered">➡ Next question</button>
+            <button class="next-button" @click="forceTimeoutHandler" v-if="!answered && timer === 0" style="background:#b58754;">⏰ Time's up → Next</button>
+        </div>
+    </template>
+
+    <!-- result screen -->
+    <template v-else>
+        <div class="result-screen">
+            <div v-if="score === 25" style="font-size:3rem;">🎊🎊🎊</div>
+            <h2 v-if="score === 25">🎉 Perfect score! Congratulations! 🎉</h2>
+            <h2 v-else>📊 Quiz Results</h2>
+            <div class="big-score">{{ score }} / 25</div>
+
+            <div v-if="score >= 20" style="background:#e2e5b3; padding:12px; border-radius:40px; color:#3d632a;">
+                ✅ You passed! Great job! (passed)
+            </div>
+            <div v-else style="background:#f3dbc2; padding:12px; border-radius:40px; color:#b1562a;">
+                ⚠️ Unfortunately... you didn't reach 20 points. Please review again.<br>
+                <strong>📘 Support message:</strong> Study the Lesson 16 vocabulary carefully! Use this quiz to identify and overcome your weak words.
+            </div>
+
+            <!-- mistake list -->
+            <div v-if="mistakesList.length > 0" class="mistake-box">
+                <strong>🔁 Words you missed (review list)</strong><br>
+                <div v-for="(err, idx) in mistakesList" :key="idx" class="mistake-item">
+                    ❌ {{ err.questionWord }} → Correct answer: {{ err.correctAnswer }}
+                    <span v-if="err.userAnswer"> (Your answer: {{ err.userAnswer }})</span>
+                    <span v-else> (timeout)</span>
+                </div>
+            </div>
+            <div v-else class="mistake-box" style="background:#e9e0ce;">
+                🌟 Excellent! No mistakes. You got every word right!
+            </div>
+
+            <button class="restart-quiz" @click="restartQuiz">🔄 Start a new quiz</button>
+            <footer style="margin-top:22px;">✨ Emoji-based illustrations (copyright free) + English hints ✨</footer>
+        </div>
+    </template>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<script>
+    // -------------------- Lesson 16 Vocabulary (exact list provided) --------------------
+    const rawWordList = [
+        "乗ります", "降ります", "乗り換えます", "浴びます", "入れます", "出します", "下ろします", "入ります", "出ます", "押します",
+        "飲みます", "始めます", "見学します", "電話します", "若い", "長い", "短い", "明るい", "暗い", "体", "頭", "髪", "顔", "目",
+        "耳", "鼻", "口", "歯", "おなか", "足", "背", "サービス", "ジョギング", "シャワー", "緑", "お寺", "神社", "〜番", "どうやって", "どの", "どれ"
+    ];
+    
+    // Emoji + ENGLISH hints (descriptions) for each word — all hints are in English
+    const vocabularyDetails = {
+        "乗ります": { emoji: "🚌", hint: "get on / ride (bus/train)" },
+        "降ります": { emoji: "🚏", hint: "get off (vehicle)" },
+        "乗り換えます": { emoji: "🔄🚆", hint: "transfer (trains/buses)" },
+        "浴びます": { emoji: "🚿", hint: "take (shower/bath)" },
+        "入れます": { emoji: "📥", hint: "put in / insert" },
+        "出します": { emoji: "📤", hint: "take out / submit" },
+        "下ろします": { emoji: "⬇️", hint: "take down / unload" },
+        "入ります": { emoji: "🚪➡️", hint: "enter / go into" },
+        "出ます": { emoji: "🚪⬅️", hint: "go out / leave" },
+        "押します": { emoji: "🖲️", hint: "push (button)" },
+        "飲みます": { emoji: "🥤", hint: "drink" },
+        "始めます": { emoji: "🎬", hint: "begin / start" },
+        "見学します": { emoji: "👀🏭", hint: "observe / tour a facility" },
+        "電話します": { emoji: "📞", hint: "make a phone call" },
+        "若い": { emoji: "🧒", hint: "young" },
+        "長い": { emoji: "📏➡️", hint: "long" },
+        "短い": { emoji: "✂️", hint: "short (length)" },
+        "明るい": { emoji: "☀️", hint: "bright / light" },
+        "暗い": { emoji: "🌙", hint: "dark" },
+        "体": { emoji: "🏋️", hint: "body" },
+        "頭": { emoji: "🧠", hint: "head" },
+        "髪": { emoji: "💇", hint: "hair" },
+        "顔": { emoji: "😀", hint: "face" },
+        "目": { emoji: "👀", hint: "eye" },
+        "耳": { emoji: "👂", hint: "ear" },
+        "鼻": { emoji: "👃", hint: "nose" },
+        "口": { emoji: "👄", hint: "mouth" },
+        "歯": { emoji: "🦷", hint: "tooth / teeth" },
+        "おなか": { emoji: "🤰", hint: "stomach / belly" },
+        "足": { emoji: "🦶", hint: "leg / foot" },
+        "背": { emoji: "📏🧍", hint: "height / back" },
+        "サービス": { emoji: "🛎️", hint: "service / free service" },
+        "ジョギング": { emoji: "🏃‍♂️", hint: "jogging" },
+        "シャワー": { emoji: "🚿", hint: "shower" },
+        "緑": { emoji: "🌿", hint: "green (color / nature)" },
+        "お寺": { emoji: "🏯", hint: "Buddhist temple" },
+        "神社": { emoji: "⛩️", hint: "Shinto shrine" },
+        "〜番": { emoji: "🔢", hint: "number (suffix for bus/train numbers)" },
+        "どうやって": { emoji: "❓🚶", hint: "how (method / way)" },
+        "どの": { emoji: "🤔", hint: "which ~ ( + noun )" },
+        "どれ": { emoji: "🔍", hint: "which one (out of several)" }
+    };
+    
+    // Build full word objects
+    const fullWordBank = rawWordList.map(word => {
+        const detail = vocabularyDetails[word] || { emoji: "🖼️", hint: "visual clue" };
+        return {
+            word: word,
+            emoji: detail.emoji,
+            hint: detail.hint
+        };
+    });
+    
+    // Get random unique questions (25 out of bank)
+    function getRandomQuestions(count, bank) {
+        let shuffled = [...bank];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, count);
+    }
+    
+    // Generate two distractors (different from correct word)
+    function generateDistractors(correctWord, fullBank, count = 2) {
+        const otherWords = fullBank.filter(item => item.word !== correctWord).map(item => item.word);
+        const shuffled = [...otherWords];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const r = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[r]] = [shuffled[r], shuffled[i]];
+        }
+        let dists = shuffled.slice(0, count);
+        while(dists.length < count) dists.push("乗ります");
+        return dists;
+    }
+    
+    // Build shuffled options for a question
+    function buildOptions(correctWordObj, bank) {
+        let correct = correctWordObj.word;
+        let dists = generateDistractors(correct, bank, 2);
+        let opts = [correct, ...dists];
+        for (let i = opts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+        return opts;
+    }
+    
+    // Vue instance
+    new Vue({
+        el: '#quizApp',
+        data: {
+            quizFinished: false,
+            score: 0,
+            currentIdx: 0,
+            questions: [],          // each: { correctWordObj, options, emoji, hint }
+            answered: false,
+            feedbackMsg: '',
+            timer: 5,
+            timerInterval: null,
+            mistakesList: []        // { questionWord, correctAnswer, userAnswer }
+        },
+        computed: {
+            currentQuestion() {
+                if (!this.questions.length) return null;
+                return this.questions[this.currentIdx];
+            },
+            currentOptions() {
+                return this.currentQuestion ? this.currentQuestion.options : [];
+            },
+            currentIllustration() {
+                if (!this.currentQuestion) return { emoji: "❓", hint: "image hint" };
+                return {
+                    emoji: this.currentQuestion.emoji,
+                    hint: this.currentQuestion.hint
+                };
+            }
+        },
+        mounted() {
+            this.initQuiz();
+        },
+        beforeDestroy() {
+            this.stopTimer();
+        },
+        methods: {
+            initQuiz() {
+                const randomQuestionsRaw = getRandomQuestions(25, fullWordBank);
+                this.questions = randomQuestionsRaw.map(item => {
+                    const options = buildOptions(item, fullWordBank);
+                    return {
+                        correctWordObj: item,
+                        correctWord: item.word,
+                        options: options,
+                        emoji: item.emoji,
+                        hint: item.hint
+                    };
+                });
+                this.currentIdx = 0;
+                this.score = 0;
+                this.mistakesList = [];
+                this.quizFinished = false;
+                this.answered = false;
+                this.feedbackMsg = '';
+                this.stopTimer();
+                this.startTimerForCurrent();
+            },
+            startTimerForCurrent() {
+                if (this.timerInterval) clearInterval(this.timerInterval);
+                this.timer = 5;
+                this.timerInterval = setInterval(() => {
+                    if (this.quizFinished) return;
+                    if (!this.answered && this.timer > 0) {
+                        this.timer--;
+                        if (this.timer === 0) {
+                            clearInterval(this.timerInterval);
+                            this.handleTimeout();
+                        }
+                    } else if (this.answered) {
+                        clearInterval(this.timerInterval);
+                    }
+                }, 1000);
+            },
+            handleTimeout() {
+                if (this.answered) return;
+                const cur = this.currentQuestion;
+                if (!cur) return;
+                this.mistakesList.push({
+                    questionWord: cur.correctWord,
+                    correctAnswer: cur.correctWord,
+                    userAnswer: null
+                });
+                this.feedbackMsg = `⏰ Time's up! The correct answer is "${cur.correctWord}".`;
+                this.answered = true;
+                this.stopTimer();
+            },
+            selectAnswer(selected) {
+                if (this.answered) return;
+                this.stopTimer();
+                const cur = this.currentQuestion;
+                const isCorrect = (selected === cur.correctWord);
+                if (isCorrect) {
+                    this.score++;
+                    this.feedbackMsg = `✅ Correct! "${selected}" is right. +1 point`;
+                } else {
+                    this.feedbackMsg = `❌ Wrong... The correct answer is "${cur.correctWord}".`;
+                    this.mistakesList.push({
+                        questionWord: cur.correctWord,
+                        correctAnswer: cur.correctWord,
+                        userAnswer: selected
+                    });
+                }
+                this.answered = true;
+            },
+            forceTimeoutHandler() {
+                if (!this.answered && this.timer === 0) {
+                    this.handleTimeout();
+                }
+            },
+            nextQuestion() {
+                if (!this.answered) return;
+                if (this.currentIdx + 1 < this.questions.length) {
+                    this.currentIdx++;
+                    this.answered = false;
+                    this.feedbackMsg = '';
+                    this.stopTimer();
+                    this.startTimerForCurrent();
+                } else {
+                    this.stopTimer();
+                    this.quizFinished = true;
+                }
+            },
+            stopTimer() {
+                if (this.timerInterval) {
+                    clearInterval(this.timerInterval);
+                    this.timerInterval = null;
+                }
+            },
+            restartQuiz() {
+                this.stopTimer();
+                this.initQuiz();
+            }
+        },
+        watch: {
+            quizFinished(val) {
+                if (val) this.stopTimer();
+            }
+        }
+    });
+</script>
+</body>
+</html>
